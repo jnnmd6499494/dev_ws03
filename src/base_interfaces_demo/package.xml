@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+
+<!--
+============================================================
+package.xml — 自定义消息接口包的元信息
+和普通的 Python/C++ 包有两点不同：
+  1. 必须声明 <member_of_group>rosidl_interface_packages</member_of_group>
+  2. 必须有 rosidl_default_generators 和 rosidl_default_runtime
+============================================================
+-->
+
+<package format="3">
+
+  <!-- ========== 1. 基本信息 ========== -->
+  <name>base_interfaces_demo</name>
+  <version>0.0.0</version>
+  <description>TODO: Package description</description>
+  <maintainer email="phh@todo.todo">phh</maintainer>
+  <license>TODO: License declaration</license>
+
+  <!-- ========== 2. 构建工具依赖 ========== -->
+  <!--
+    buildtool_depend vs build_depend:
+    - buildtool_depend: 构建工具本身（ament_cmake = 相当于 Makefile/CMake 的角色）
+    - build_depend:    编译时需要链接的库
+  -->
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>rosidl_default_generators</buildtool_depend>
+  <depend>action_msgs</depend>
+  <!-- ========== 3. 消息代码生成依赖（接口包必须有这两行）========== -->
+  <!--
+    build_depend：编译时用的——rosidl_default_generators 负责
+      把 .msg 文件转成 C++/Python 代码
+    exec_depend： 运行时用的——rosidl_default_runtime 是运行时库
+  -->
+  <build_depend>rosidl_default_generators</build_depend>
+  <exec_depend>rosidl_default_runtime</exec_depend>
+
+  <!-- ========== 4. 关键：声明自己是接口包 ========== -->
+  <!--
+    这一行告诉 ROS 2："我是一个消息/服务/动作接口包"
+    ros2 interface list 能列出你的消息，全靠这一句
+    别的包写 <depend>base_interfaces_demo</depend> 就能用你的消息
+  -->
+  <member_of_group>rosidl_interface_packages</member_of_group>
+
+  <!-- ========== 5. 测试依赖 ========== -->
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <!-- ========== 6. 构建类型：CMake ========== -->
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+
+</package>

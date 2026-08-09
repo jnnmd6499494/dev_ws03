@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+
+<!--
+============================================================
+package.xml — ROS 2 包的元信息文件（每个 ROS 2 包必须有一个）
+作用：
+  1. 声明包名和版本
+  2. 声明依赖（编译需要什么、运行需要什么）
+  3. 声明构建类型（Python 还是 C++）
+============================================================
+
+format="3" 表示用 ROS 2 最新的包格式（Humble 及以后推荐）
+-->
+
+<package format="3">
+
+  <!-- ========== 1. 基本信息 ========== -->
+  <name>py01_topic</name>                   <!-- 包名，和 setup.py 里一致 -->
+  <version>0.0.0</version>                  <!-- 版本号 -->
+  <description>TODO: Package description</description>
+  <maintainer email="phh@todo.todo">phh</maintainer>
+  <license>TODO: License declaration</license>
+
+  <!-- ========== 2. 依赖声明 ========== -->
+  <!--
+    <depend> = 编译 + 运行都需要
+    等价于同时写 <build_depend> + <exec_depend>
+
+    三种写法的区别：
+      <depend>foo</depend>           编译和运行都需要（最常用）
+      <build_depend>foo</build_depend>  只在编译时需要
+      <exec_depend>foo</exec_depend>    只在运行时需要
+  -->
+  <depend>rclpy</depend>                    <!-- ROS 2 的 Python 客户端库，必有 -->
+  <depend>std_msgs</depend>                 <!-- 标准消息类型（String, Int32 等） -->
+  <depend>base_interfaces_demo</depend>     <!-- 你自己定义的消息接口包 -->
+
+  <!-- ========== 3. 测试依赖（不影响运行）========== -->
+  <!--
+    带 test_depend 的包只在 colcon test 时才需要
+    不写也不影响 ros2 run
+  -->
+  <test_depend>ament_copyright</test_depend>  <!-- 版权检查 -->
+  <test_depend>ament_flake8</test_depend>     <!-- Python 代码风格检查 -->
+  <test_depend>ament_pep257</test_depend>     <!-- Python 文档字符串检查 -->
+  <test_depend>python3-pytest</test_depend>   <!-- 单元测试框架 -->
+
+  <!-- ========== 4. 构建类型 ========== -->
+  <!--
+    ament_python → colcon 知道用 setup.py 来构建
+    ament_cmake  → colcon 知道用 CMakeLists.txt 来构建
+  -->
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+
+</package>

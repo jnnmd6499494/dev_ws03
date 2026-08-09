@@ -1,0 +1,9 @@
+{
+    "cmake.sourceDirectory": "/home/phh/dev_ws03/src/base_interfaces_demo",
+    "python.analysis.extraPaths": [
+        "/home/phh/dev_ws03/install/base_interfaces_demo/local/lib/python3.10/dist-packages"
+    ],
+    "python.autoComplete.extraPaths": [
+        "/home/phh/dev_ws03/install/base_interfaces_demo/local/lib/python3.10/dist-packages"
+    ]
+}
